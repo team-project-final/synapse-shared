@@ -1,5 +1,17 @@
 # Synapse 통합 핸드오프 허브
 
+## 2026-12-16 운영 인계
+
+**AWS 운영을 최소 6개월간 중단한다.** 12월 15일 18:24 KST 점검에서 Synapse 실행 인프라와 자동 재기동 예약은 발견되지 않았다. dev·staging·prod 모두 AWS에서 서비스를 제공하지 않는다. 개발과 테스트는 [로컬 Compose](../../README.md)에서 진행한다.
+
+- **12월 22일 18:09 KST 전**에 기존 시크릿이 필요한지 판단한다. 47개가 7일 복구 기간으로 삭제 예약됐으며 이후에는 재발급이 필요할 수 있다.
+- 운영 DB 백업은 확인되지 않았다. 테스트 시드와 운영 데이터 복원 계획을 구분한다.
+- [GitOps 운영 인계서](https://github.com/team-project-final/synapse-gitops/blob/main/docs/superpowers/HANDOFF_2026-12-16.md)에서 삭제 범위와 재구축 순서를 확인한다. 원격 상태 저장소, 이미지, 배포 권한부터 다시 준비해야 한다.
+
+## 2026년 6월 W5 검증 기록
+
+아래 가동 상태, 측정값, 다음 작업은 당시 기록이다. 재개 시에는 위 운영 인계서를 우선한다.
+
 > **최종 갱신**: 2026-06-10 (W5 Day 3 **closeout 종결** — D-004 Stage1(F10, eng#37→#38)·Schema BACKWARD 9/9(shared#34)·API문서(shared#35) + **SLA P1·P2·P4·P5·P7 충족·W1 풀체인 PASS·P3 nori(레이턴시 PASS)·P7 FCM 100%(실 웹 토큰)·platform 커버리지 92.4%** + W4 대시보드 정합(10→82%, shared#47))
 > **현재 주차**: W5 **Day 4 closeout 종결** (staging 완전 가동: ArgoCD 16/16 Healthy·ES nori green·Observability·P0 회귀 PASS) → Day 5(06-12 발표 준비) → 발표 06-15 · **다음 세션 진입점: [HANDOFF_W5_DAY4_CLOSEOUT](./HANDOFF_W5_DAY4_CLOSEOUT.md)** (다음 1순위=Day5 발표 자료 / 24h 사인오프 06-12 17:15·메트릭 갭 선결 / owner: P6 AI·P3 기능검색·커버리지·메트릭 actuator)
 > **갱신자**: @VelkaressiaBlutkrone
@@ -12,7 +24,7 @@
 
 ## 1. 프로젝트 상태 대시보드
 
-### 환경별 서비스 상태
+### 환경별 서비스 상태 (6월 검증 당시)
 
 > ⏳ **EKS는 on-demand** — **현재 destroy** (06-01 apply→검증보류→destroy). 상태는 apply↔destroy로 변동 → **확인은 `aws eks describe-cluster --name synapse-dev`**(STATUS/존재 여부). **재apply 선결(bastion aws-auth·SG·브로커·토픽)은 06-02 gitops 하드닝(#87~89)으로 terraform 자동화** → 잔여는 **ArgoCD 부트스트랩([gitops #91](https://github.com/team-project-final/synapse-gitops/issues/91))**([W4_DAY1_POST_APPLY](../runbooks/W4_DAY1_POST_APPLY.md)).
 > **임계경로(서비스 Kafka·통합 E2E·계약)는 EKS 무관** → **로컬 docker-compose**로 진행([W4_PLAN](./W4_PLAN.md) §0 "[배포] Kafka 무관, 병렬 가능"). EKS는 **배포 검증(Step 8/11)·Observability window**에만 재기동 → 검증 → 다시 destroy.
@@ -32,7 +44,7 @@
 > 상태 enum: ✅ Healthy / 🔄 검증 대기(apply 후) / ⚠️ Degraded / 🔴 Down / ⏳ destroy(on-demand 재기동) or Not Started
 > **06-02 라이브 검증(gitops #91)**: ArgoCD 부트스트랩 → **dev `verify-argocd-deploy.sh synapse-dev` 15/15 ALL PASSED(5/5)** + 롤백 124s(<3분) → **FR-TL-402 dev 충족**. **staging 4/5** — platform-svc만 CrashLoop([#37](https://github.com/team-project-final/synapse-platform-svc/issues/37): application-staging.yml datasource 미연결). 검증 후 비용관리 destroy(on-demand). 로컬 compose는 항상 ✅.
 
-### 인프라 상태
+### 인프라 상태 (6월 검증 당시)
 
 | 컴포넌트 | 상태 | 비고 |
 |---|---|---|

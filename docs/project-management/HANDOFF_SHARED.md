@@ -1,5 +1,7 @@
 # 핸드오프: synapse-shared
 
+> **2026-12-16** · AWS 운영을 중단했다. [통합 인계서](./HANDOFF_HUB.md)에서 복구 기한과 로컬 작업 방법을 확인한다. 아래 W5 결과는 6월의 검증 기록이다.
+
 > **최종 갱신**: 2026-06-10 (W5 Day 3 종결 — D-004 Stage1(F10) 머지·라이브 PASS(eng#37→#38), Schema BACKWARD 전토픽 9/9([shared#34](https://github.com/team-project-final/synapse-shared/pull/34)), API 문서 survey+대조+누락 이슈 3건([shared#35](https://github.com/team-project-final/synapse-shared/pull/35)))
 > **허브 참조**: → [HANDOFF_HUB.md](./HANDOFF_HUB.md)
 >
